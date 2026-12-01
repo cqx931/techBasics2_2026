@@ -11,7 +11,7 @@ import sys
 # For Windows, it should be something like 'COM4'
 # For MacOS or Linux, it should be something like '/dev/ttyUSB0' or '/dev/cu.usbmodem2101'
 # Use check_ports.py to find the correct port
-ARDUINO_PORT = '/dev/cu.usbmodem1101'
+ARDUINO_PORT = '/dev/cu.usbmodem101'
 
 # Ensure the baud rate matches your Arduino sketch
 
@@ -33,7 +33,7 @@ def read_serial_data(arduino):
 	#  Read a single line of data from Arduino
 	if arduino.in_waiting > 0:
 		arduino.flush()
-		data = arduino.readline(arduino.in_waiting) # more responsive than readline
+		data = arduino.readline(arduino.in_waiting)
 		return data.decode('utf-8').rstrip()
 	return None
 
@@ -41,7 +41,7 @@ def write_read(arduino, command):
 	# Send data to Arduino and read response
 	arduino.write(bytes(command, 'utf-8'))
 	time.sleep(0.05)
-	data = arduino.readline() # Read response from Arduino
+	data = arduino.readline(arduino.in_waiting) # Read response from Arduino
 	return data.decode('utf-8').rstrip()
 
 def parsing_demo(data):
@@ -63,7 +63,7 @@ def demo_mode_1():
 			data = read_serial_data(arduino)
 			if data:
 				print(f"Received: {data}")
-				# parsing_demo(data); # uncomment this to see how data get parsed
+				parsing_demo(data); # uncomment this to see how data get parsed
 			time.sleep(0.1)
 			# Sleep longer for things that don't need constant monitoring
 	except KeyboardInterrupt:
