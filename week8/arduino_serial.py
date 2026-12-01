@@ -63,7 +63,7 @@ def demo_mode_1():
 			data = read_serial_data(arduino)
 			if data:
 				print(f"Received: {data}")
-				parsing_demo(data); # uncomment this to see how data get parsed
+				# parsing_demo(data); # uncomment this to see how data get parsed
 			time.sleep(0.1)
 			# Sleep longer for things that don't need constant monitoring
 	except KeyboardInterrupt:
